@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX MOTORS 3D — Supercars, Hypercars, Formula &amp; Off-Road 3D Showroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  </head>
+<body>
+
+  <!-- TOP-LEFT LIGHT BULB TOGGLE (DARK MODE / LIGHT MODE) -->
+  <button id="themeBulbBtn" class="bulb-toggle-btn" type="button" title="Toggle Dark Mode & Light Mode">
+    <span class="bulb-icon-wrap">
+      <svg class="bulb-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <line class="bulb-rays" x1="12" y1="1" x2="12" y2="3" />
+        <line class="bulb-rays" x1="4.2" y1="4.2" x2="5.7" y2="5.7" />
+        <line class="bulb-rays" x1="19.8" y1="4.2" x2="18.3" y2="5.7" />
+        <line class="bulb-rays" x1="1.5" y1="11" x2="3.5" y2="11" />
+        <line class="bulb-rays" x1="20.5" y1="11" x2="22.5" y2="11" />
+        <path class="bulb-glass" d="M12 5a5.5 5.5 0 0 0-3.3 9.9c.7.6 1.1 1.4 1.2 2.3h4.2c.1-.9.5-1.7 1.2-2.3A5.5 5.5 0 0 0 12 5z" />
+        <path class="bulb-filament" d="M10.2 12.2l1.8-2 1.8 2M12 10.2v4.8" />
+        <rect x="9.5" y="18" width="5" height="2" rx="1" fill="#5e687a" />
+        <rect x="10.2" y="20.6" width="3.6" height="1.6" rx="0.8" fill="#3c4452" />
+      </svg>
+    </span>
+    <span id="bulbLabelText" class="bulb-label">Light • Normal</span>
+  </button>
+
+  <!-- METALLIC TOP NAVIGATION -->
+  <header class="top-nav">
+    <a href="#top" class="brand-lockup" id="navHomeBtn">
+      <div class="brand-emblem">AM</div>
+      <div class="brand-text">
+        <span class="brand-name">Apex Motors 3D</span>
+        <span class="brand-sub">Classic Metallic Garage</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <button type="button" class="nav-link-btn active" id="navShowroomBtn">52-Car Showroom</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="navAddCarBtn" class="btn-gold">+ Add Car</button>
+      <button type="button" id="navAdminBtn" class="btn-metallic" style="display:none;">Admin Panel</button>
+      <button type="button" id="navAuthBtn" class="btn-metallic">Sign In / Join</button>
+      <div id="navUserArea" style="display:flex;align-items:center;gap:8px;"></div>
+    </div>
+  </header>
+
+  <!-- HERO CINEMATIC 3D STAGE -->
+  <section class="hero-section" id="top">
+    <div id="heroFrame" class="hero-frame cinema-active">
+      <div class="cinema-bar cinema-bar-top"></div>
+      <div class="cinema-bar cinema-bar-bottom"></div>
+
+      <div class="hero-canvas-wrap">
+        <img id="heroPhotoImg" class="hero-photo-img cinema-mode-wide" src="" alt="Featured car" referrerpolicy="no-referrer" />
+        <div class="hero-photo-scrim"></div>
+      </div>
+
+      <div class="hero-overlay-left">
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          <span id="heroCategoryBadge">HYPERCAR • 3D CINEMA STAGE</span>
+        </div>
+        <h1 id="heroTitle" class="hero-title">Koenigsegg Jesko</h1>
+        <p id="heroSubtitle" class="hero-subtitle">Pearl Platinum • 5.0L Twin-Turbo V8</p>
+        <div class="hero-specs-strip">
+          <div class="hero-spec-chip">
+            <span class="hero-spec-label">Power</span>
+            <span id="heroSpecHP" class="hero-spec-val">1600 HP</span>
+          </div>
+          <div class="hero-spec-chip">
+            <span class="hero-spec-label">Top Speed</span>
+            <span id="heroSpecSpeed" class="hero-spec-val">482 km/h</span>
+          </div>
+          <div class="hero-spec-chip">
+            <span class="hero-spec-label">Year</span>
+            <span id="heroSpecYear" class="hero-spec-val">2023</span>
+          </div>
+          <div class="hero-spec-chip">
+            <span class="hero-spec-label">Class</span>
+            <span id="heroSpecEngine" class="hero-spec-val">HYPERCAR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-controls-bar">
+        <div class="camera-presets" role="group" aria-label="Cinematic camera profiles">
+          <button type="button" class="cam-btn active" data-cam="wide">Wide Cinema</button>
+          <button type="button" class="cam-btn" data-cam="zoom">Dramatic Zoom</button>
+          <button type="button" class="cam-btn" data-cam="pan">Cinematic Pan</button>
+          <button type="button" class="cam-btn" data-cam="spotlight">Spotlight Frame</button>
+        </div>
+
+        <div class="hero-right-controls">
+          <button type="button" id="heroCinemaToggleBtn" class="btn-metallic" style="padding:7px 12px;font-size:0.76rem;">21:9 Cinema: ON</button>
+          <button type="button" id="heroPlayToggleBtn" class="btn-metallic" style="padding:7px 12px;font-size:0.76rem;">Pause Reel</button>
+          <button type="button" id="heroInspectBtn" class="btn-gold" style="padding:7px 14px;font-size:0.76rem;">Cinema Studio</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SHOWROOM CONTAINER -->
+  <main class="main-container" id="showroomSection">
+    <section class="stats-ribbon" aria-label="Garage metrics">
+      <div class="stat-card">
+        <span class="stat-card-label">Fleet Inventory</span>
+        <span id="statTotalCars" class="stat-card-value">52</span>
+        <span class="stat-card-sub">52 Real-Life Car Photos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-label">Peak Horsepower</span>
+        <span id="statTopHP" class="stat-card-value">2,300 HP</span>
+        <span class="stat-card-sub">Verified Output Specs</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-label">Fleet Average Power</span>
+        <span id="statAvgHP" class="stat-card-value">960 HP</span>
+        <span class="stat-card-sub">Across All 4 Divisions</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-label">Display Theme</span>
+        <span id="statHeadlightMode" class="stat-card-value">LIGHT MODE</span>
+        <span class="stat-card-sub">Top-Left Bulb Controlled</span>
+      </div>
+    </section>
+
+    <section class="toolbar-panel" aria-label="Filter and search 3D garage">
+      <div class="category-tabs">
+        <button type="button" class="cat-tab active" data-cat="all">All Cars <span id="countAll" class="cat-count">52</span></button>
+        <button type="button" class="cat-tab" data-cat="supercar">Supercars <span id="countSupercar" class="cat-count">13</span></button>
+        <button type="button" class="cat-tab" data-cat="hypercar">Hypercars <span id="countHypercar" class="cat-count">13</span></button>
+        <button type="button" class="cat-tab" data-cat="formula">Formula Cars <span id="countFormula" class="cat-count">13</span></button>
+        <button type="button" class="cat-tab" data-cat="offroad">Off-Road <span id="countOffroad" class="cat-count">13</span></button>
+      </div>
+
+      <div class="search-sort-group">
+        <input id="searchInput" type="search" class="metallic-input" placeholder="Search brand, model, HP, year..." style="min-width:230px;" />
+        <select id="sortSelect" class="metallic-select" aria-label="Sort cars">
+          <option value="default">Sort: Featured Order</option>
+          <option value="hp-desc">Power: High to Low</option>
+          <option value="hp-asc">Power: Low to High</option>
+          <option value="year-desc">Year: Newest First</option>
+          <option value="brand-asc">Brand: A to Z</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="carsGrid" class="cars-grid" aria-label="52-Car 3D Models Grid"></section>
+  </main>
+
+  <!-- AUTH MODAL (LOGIN / SIGN UP — USERNAME & PASSWORD ONLY) -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="authModalTitle" class="modal-title">Driver Account Access</h2>
+        <button type="button" id="authCloseBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="authTabLogin" class="auth-tab-btn active">Log In</button>
+        <button type="button" id="authTabSignup" class="auth-tab-btn">Sign Up</button>
+      </div>
+
+      <div id="authError" class="form-error"></div>
+
+      <form id="authForm">
+        <div class="form-group">
+          <label class="form-label" for="authUsername">Username</label>
+          <input id="authUsername" class="metallic-input" type="text" placeholder="Enter username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authPassword">Password</label>
+          <input id="authPassword" class="metallic-input" type="password" placeholder="Enter password" required autocomplete="current-password" />
+          <span class="form-hint">Account creation requires only Username &amp; Password.</span>
+        </div>
+        <button id="authSubmitBtn" type="submit" class="btn-gold" style="width:100%;padding:12px;">Sign In to Garage</button>
+      </form>
+
+      <div class="admin-hint-box">
+        <strong>Admin Account:</strong> Username <code>sudheerreddy</code> • Password <code>supra</code>
+        <div style="margin-top:8px;">
+          <button type="button" id="quickAdminFillBtn" class="btn-metallic" style="padding:5px 10px;font-size:0.74rem;">Auto-Fill Admin Credentials</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD 3D CAR MODAL -->
+  <div id="addCarModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addCarModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="addCarModalTitle" class="modal-title">Add New Car to Showroom</h2>
+        <button type="button" id="addCarCloseBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div id="addCarError" class="form-error"></div>
+
+      <form id="addCarForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="carBrandInput">Brand</label>
+            <input id="carBrandInput" class="metallic-input" type="text" placeholder="e.g. Toyota, Bugatti" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carModelInput">Model</label>
+            <input id="carModelInput" class="metallic-input" type="text" placeholder="e.g. GR Supra MK5" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carYearInput">Model Year</label>
+            <input id="carYearInput" class="metallic-input" type="number" min="1950" max="2030" value="2026" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carHpInput">Horsepower (HP)</label>
+            <input id="carHpInput" class="metallic-input" type="number" min="50" max="5000" value="1200" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carCategoryInput">3D Division</label>
+            <select id="carCategoryInput" class="metallic-select">
+              <option value="supercar">Supercar (3D Coupe)</option>
+              <option value="hypercar">Hypercar (3D Aero Monocoque)</option>
+              <option value="formula">Formula Car (3D Open-Wheel)</option>
+              <option value="offroad">Off-Road (3D Lifted 4x4)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carPaintInput">Classic Metallic Paint</label>
+            <select id="carPaintInput" class="metallic-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carEngineInput">Engine / Powertrain</label>
+            <input id="carEngineInput" class="metallic-input" type="text" placeholder="e.g. 3.0L Twin-Turbo I6" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carTopSpeedInput">Top Speed</label>
+            <input id="carTopSpeedInput" class="metallic-input" type="text" placeholder="e.g. 350 km/h" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carChassisInput">3D Aero Package</label>
+            <select id="carChassisInput" class="metallic-select">
+              <option value="wedge">Sculpted Wedge</option>
+              <option value="gtWing">Track GT Wing</option>
+              <option value="longtail">Longtail Aero</option>
+              <option value="extremeWing">Swan-Neck Extreme Wing</option>
+              <option value="modernF1">Modern F1 Halo</option>
+              <option value="pickup">Baja Pickup 4x4</option>
+              <option value="boxySuv">Expedition Boxy SUV</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="carCinemaProfileInput">Cinematic Video Motion</label>
+            <select id="carCinemaProfileInput" class="metallic-select">
+              <option value="wide">Wide Cinema</option>
+              <option value="zoom">Dramatic Slow Zoom</option>
+              <option value="pan">Smooth Cinematic Pan</option>
+              <option value="spotlight">Spotlight Frame</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="carMediaRefInput">Car Image URL (or Upload Image Below)</label>
+            <input id="carMediaRefInput" class="metallic-input" type="url" placeholder="https://example.com/my-car.jpg" />
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="carImageFileInput">Upload Car Photo (Optional)</label>
+            <input id="carImageFileInput" class="metallic-input" type="file" accept="image/*" />
+          </div>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;padding:12px;">Add Car &amp; Launch Cinema</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 360° CINEMATIC STUDIO MODAL -->
+  <div id="studioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="studioTitle" class="modal-title">Cinematic Car Studio</h2>
+        <button type="button" id="studioCloseBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div id="studioStage" class="studio-stage">
+        <div class="studio-cinema-bar top"></div>
+        <div class="studio-cinema-bar bottom"></div>
+        <canvas id="studio3DCanvas" class="studio-3d-canvas"></canvas>
+        <img id="studioPhotoImg" class="studio-photo-img cinema-mode-wide" style="display:none;" src="" alt="Selected car" referrerpolicy="no-referrer" />
+        <div class="studio-hud-overlay">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="studioViewModeBtn" class="btn-gold" style="padding:7px 12px;font-size:0.76rem;">View: Ultra-HD 3D</button>
+            <button type="button" id="studioCinemaBtn" class="btn-metallic" style="padding:7px 12px;font-size:0.76rem;">21:9 Cinema</button>
+            <button type="button" id="studioPlayBtn" class="btn-metallic" style="padding:7px 12px;font-size:0.76rem;">Auto Orbit: OFF</button>
+            <button type="button" id="studioHeadlightBtn" class="btn-metallic" style="padding:7px 12px;font-size:0.76rem;">Toggle Dark / Light</button>
+          </div>
+          <button type="button" id="studioDeleteBtn" class="btn-danger" style="display:none;">Admin: Remove Car</button>
+        </div>
+      </div>
+
+      <!-- ARTICULATED 3D DOORS / BONNET / ENGINE BAY CONTROLS -->
+      <div id="studio3DControls" class="studio-3d-controls">
+        <div class="studio-3d-row">
+          <span class="studio-3d-label">Open / Close 3D Panels:</span>
+          <button type="button" class="btn-metallic studio-part-btn" data-part="leftDoor" id="partBtnLeftDoor">Left Scissor Door</button>
+          <button type="button" class="btn-metallic studio-part-btn" data-part="rightDoor" id="partBtnRightDoor">Right Scissor Door</button>
+          <button type="button" class="btn-metallic studio-part-btn" data-part="bonnet" id="partBtnBonnet">Front Bonnet</button>
+          <button type="button" class="btn-metallic studio-part-btn" data-part="engineCover" id="partBtnEngine">Engine Bay</button>
+          <button type="button" class="btn-metallic studio-part-btn" data-part="rearWing" id="partBtnWing">Rear Wing</button>
+          <button type="button" class="btn-gold" id="studioOpenAllBtn" style="padding:6px 11px;font-size:0.74rem;">Open All</button>
+          <button type="button" class="btn-metallic" id="studioCloseAllBtn" style="padding:6px 11px;font-size:0.74rem;">Close All</button>
+        </div>
+        <div class="studio-3d-row">
+          <span class="studio-3d-label">3D Camera:</span>
+          <button type="button" class="btn-metallic studio-cam-btn active" data-studio-cam="hero">3/4 Exterior</button>
+          <button type="button" class="btn-metallic studio-cam-btn" data-studio-cam="engine">Engine Bay</button>
+          <button type="button" class="btn-metallic studio-cam-btn" data-studio-cam="cockpit">Cockpit</button>
+          <button type="button" class="btn-metallic studio-cam-btn" data-studio-cam="front">Front Bonnet</button>
+          <span style="font-size:0.72rem;color:var(--text-muted);margin-left:auto;">Tip: Drag to orbit, scroll to zoom, or click directly on 3D doors/bonnet</span>
+        </div>
+      </div>
+
+      <div class="studio-info-grid">
+        <div class="stat-card" style="padding:12px;">
+          <span class="stat-card-label">Horsepower</span>
+          <span id="studioSpecHP" class="stat-card-value" style="font-size:1.15rem;">—</span>
+        </div>
+        <div class="stat-card" style="padding:12px;">
+          <span class="stat-card-label">Top Speed</span>
+          <span id="studioSpecSpeed" class="stat-card-value" style="font-size:1.15rem;">—</span>
+        </div>
+        <div class="stat-card" style="padding:12px;">
+          <span class="stat-card-label">Model Year</span>
+          <span id="studioSpecYear" class="stat-card-value" style="font-size:1.15rem;">—</span>
+        </div>
+        <div class="stat-card" style="padding:12px;">
+          <span class="stat-card-label">Powertrain</span>
+          <span id="studioSpecEngine" class="stat-card-value" style="font-size:0.86rem;">—</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">Live Classic Metallic Respray</div>
+          <div id="studioPaintPicker" class="studio-paint-picker"></div>
+        </div>
+        <div id="studioExtraMeta" style="font-size:0.76rem;color:var(--text-muted);max-width:360px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTROL PANEL MODAL -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="adminModalTitle" class="modal-title">Admin Control Center (sudheerreddy)</h2>
+        <button type="button" id="adminCloseBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div class="stat-card" style="padding:12px;">
+          <span class="stat-card-label">Total 3D Models</span>
+          <span id="adminTotalCarsCount" class="stat-card-value">52</span>
+        </div>
+        <div class="stat-card" style="padding:12px;">
+          <span class="stat-card-label">User-Added Cars</span>
+          <span id="adminCustomCarsCount" class="stat-card-value">0</span>
+        </div>
+      </div>
+      <div class="form-label" style="margin-bottom:8px;">Registered Accounts</div>
+      <div id="adminUsersList"></div>
+      <p class="form-hint" style="margin-top:10px;">Tip: As Admin, you also have an ✕ remove button on every car card and inside the 360° Studio.</p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE GUIDE DOLL WITH CURSOR-TRACKING EYES -->
+  <aside class="guide-doll-container" aria-label="Interactive Guide Doll">
+    <div id="dollSpeechBubble" class="doll-speech-bubble">
+      <div class="doll-bubble-header">
+        <span id="dollBubbleTitle" class="doll-bubble-title">Welcome Pilot!</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="dollStepCounter" class="doll-step-counter">1 / 4</span>
+          <button type="button" id="dollCloseBubbleBtn" style="font-size:0.78rem;color:var(--text-muted);" aria-label="Minimize guide">✕</button>
+        </div>
+      </div>
+      <p id="dollBubbleText" class="doll-bubble-text"></p>
+      <div class="doll-bubble-actions">
+        <div style="display:flex;gap:5px;">
+          <button type="button" id="dollPrevBtn" class="doll-mini-btn">Prev</button>
+          <button type="button" id="dollNextBtn" class="doll-mini-btn">Next</button>
+        </div>
+        <button type="button" id="dollCtaBtn" class="doll-mini-btn primary">Open Sign In</button>
+      </div>
+    </div>
+
+    <button type="button" id="dollAvatarBtn" class="doll-avatar-btn" title="Click Guide Doll for Help">
+      <svg id="guideDollSvg" class="doll-svg" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="dollMetalHead" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f0f4f9" />
+            <stop offset="50%" stop-color="#aeb8c7" />
+            <stop offset="100%" stop-color="#5d687a" />
+          </linearGradient>
+          <linearGradient id="dollGoldTrim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f2d382" />
+            <stop offset="100%" stop-color="#9e7832" />
+          </linearGradient>
+        </defs>
+        <!-- Antenna -->
+        <line x1="50" y1="10" x2="50" y2="22" stroke="url(#dollGoldTrim)" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="50" cy="9" r="4.5" fill="#ffd624" stroke="#8a6214" stroke-width="1.5" />
+        <!-- Metallic Helmet Head -->
+        <rect x="16" y="20" width="68" height="58" rx="26" fill="url(#dollMetalHead)" stroke="url(#dollGoldTrim)" stroke-width="3" />
+        <!-- Ear Pods -->
+        <rect x="9" y="40" width="8" height="18" rx="4" fill="url(#dollGoldTrim)" />
+        <rect x="83" y="40" width="8" height="18" rx="4" fill="url(#dollGoldTrim)" />
+        <!-- Dark Glossy Visor Faceplate -->
+        <rect x="23" y="33" width="54" height="31" rx="14" fill="#101520" stroke="#3c485e" stroke-width="2" />
+        <!-- Left & Right Eye Sclera -->
+        <circle cx="36" cy="48" r="9.5" fill="#f5f8fc" />
+        <circle cx="64" cy="48" r="9.5" fill="#f5f8fc" />
+        <!-- Cursor-Tracking Pupils -->
+        <circle id="dollPupilLeft" cx="36" cy="48" r="4.8" fill="#141a24" />
+        <circle id="dollPupilRight" cx="64" cy="48" r="4.8" fill="#141a24" />
+        <!-- Specular Eye Glint -->
+        <circle cx="34" cy="45" r="1.6" fill="#ffd624" />
+        <circle cx="62" cy="45" r="1.6" fill="#ffd624" />
+        <!-- Friendly Metallic Smile -->
+        <path d="M40 69 Q50 76 60 69" fill="none" stroke="#18202c" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    </button>
+  </aside>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- MODULAR SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/cars-data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/engine-3d.js"></script>
+  <script src="js/guide-doll.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
